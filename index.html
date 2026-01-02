@@ -1,0 +1,71 @@
+
+import React, { useEffect } from 'react';
+import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import Home from './pages/Home';
+import Schedule from './pages/Schedule';
+import Pricing from './pages/Pricing';
+import TrialClass from './pages/TrialClass';
+
+// Scroll to top on route change
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+};
+
+// Placeholder components with updated tone
+const About = () => (
+  <div className="pt-40 pb-24 text-center px-4">
+    <h1 className="text-6xl font-black italic uppercase">A Nossa <span className="fire-text-gradient">História</span></h1>
+    <p className="text-gray-400 mt-8 max-w-2xl mx-auto text-lg leading-relaxed">
+      Queres saber como tudo começou? Estamos a preparar um resumo brutal da nossa jornada para tu perceberes por que é que o FireFit é a tua nova casa.
+    </p>
+  </div>
+);
+
+const Classes = () => (
+  <div className="pt-40 pb-24 text-center px-4">
+    <h1 className="text-6xl font-black italic uppercase">As Tuas <span className="fire-text-gradient">Forjas</span></h1>
+    <p className="text-gray-400 mt-8 max-w-2xl mx-auto text-lg leading-relaxed">
+      Aqui vais encontrar o detalhe de cada modalidade. Prepara-te para descobrir o treino que vai mudar o teu jogo.
+    </p>
+  </div>
+);
+
+const Contact = () => (
+  <div className="pt-40 pb-24 text-center px-4">
+    <h1 className="text-6xl font-black italic uppercase">Diz-nos <span className="fire-text-gradient">Coisas</span></h1>
+    <p className="text-gray-400 mt-8 max-w-2xl mx-auto text-lg leading-relaxed">
+      Dúvidas? Sugestões? Ou só queres vir dizer "olá"? Estamos aqui para te ouvir.
+    </p>
+  </div>
+);
+
+const App: React.FC = () => {
+  return (
+    <Router>
+      <ScrollToTop />
+      <div className="min-h-screen bg-[#0F0F0F] text-white flex flex-col">
+        <Navbar />
+        <main className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/sobre" element={<About />} />
+            <Route path="/modalidades" element={<Classes />} />
+            <Route path="/horarios" element={<Schedule />} />
+            <Route path="/planos" element={<Pricing />} />
+            <Route path="/contacto" element={<Contact />} />
+            <Route path="/aula-experimental" element={<TrialClass />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </Router>
+  );
+};
+
+export default App;
